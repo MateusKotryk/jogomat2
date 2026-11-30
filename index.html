@@ -14,26 +14,27 @@
         <header class="cabecalho">
             <h1>🛡️ Defesa contra Ataques Virtuais</h1>
             <p class="subtitulo">Você é o responsável pela segurança da rede. Tome decisões com cuidado!</p>
-            <p class="subtitulo" id="contador-etapas">Etapa 1 · Caminho de investigação</p>
-
-            <div class="barra-container">
-                <div class="barra-label">
-                    <span>Integridade da Rede</span>
-                    <span id="valor-integridade">100%</span>
-                </div>
-                <div class="barra-fundo">
-                    <div id="barra-integridade" class="barra-preenchimento"></div>
-                </div>
-            </div>
+            <p class="subtitulo">Equipe de resposta: <strong id="equipe-nome"></strong></p>
         </header>
 
-        <!-- Área principal onde as cenas aparecem -->
-        <main class="cena" id="cena">
-            <!-- O conteúdo é gerado pelo JavaScript -->
+        <main>
+            <section class="cena tela-inicial" id="tela-inicial">
+                <h2>O alerta chegou. O que você fará?</h2>
+                <p>Uma atividade suspeita foi detectada na rede da empresa. Escolha como iniciar a investigação.</p>
+                <button class="botao-reiniciar" id="iniciar-jogo" type="button">Iniciar jogo</button>
+            </section>
+
+            <section class="cena" id="caixa-perguntas" hidden>
+                <div id="pergunta-atual" aria-live="polite"></div>
+                <section class="historico" aria-label="História construída pelas escolhas">
+                    <h3>História até aqui</h3>
+                    <p id="resultado">Suas decisões e descobertas aparecerão aqui.</p>
+                </section>
+            </section>
         </main>
 
         <!-- Rodapé com créditos -->
-        <footer class="rodape">
+        <footer class="rodape" id="creditos">
             <h3>CRÉDITOS</h3>
             <p class="turma">Turma: <strong>3i</strong></p>
             <ol class="lista-integrantes">
@@ -50,6 +51,6 @@
 
     </div>
 
-    <script src="script.js"></script>
+    <script type="module" src="js/script.js"></script>
 </body>
 </html>
