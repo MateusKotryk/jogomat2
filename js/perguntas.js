@@ -37,8 +37,7 @@ export const perguntas = [
                 texto: "Abandonar a análise e trocar para o outro procedimento",
                 afirmacao: ["Você tenta mudar o procedimento antes de concluir a análise."],
                 tipo: "trocar",
-                proxima: 2,
-                disponivel: false
+                proxima: 2
             }
         ]
     },
@@ -62,8 +61,7 @@ export const perguntas = [
                 texto: "Deixar a contenção e voltar à revisão dos registros",
                 afirmacao: ["Você tenta trocar o procedimento de contenção por uma análise diferente."],
                 tipo: "trocar",
-                proxima: 1,
-                disponivel: false
+                proxima: 1
             }
         ]
     },
@@ -85,9 +83,8 @@ export const perguntas = [
             },
             {
                 texto: "Ignorar o acesso administrativo",
-                afirmacao: ["Você deixa uma atividade administrativa suspeita sem investigação."],
-                tipo: "gameover",
-                disponivel: false
+                afirmacao: ["Você ignora uma atividade administrativa suspeita, e o invasor usa as permissões para avançar pela rede."],
+                tipo: "gameover"
             }
         ]
     },
@@ -111,8 +108,7 @@ export const perguntas = [
                 texto: "Transferir a investigação para o procedimento de alertas",
                 afirmacao: ["Você tenta mudar de procedimento antes de completar a avaliação de impacto."],
                 tipo: "trocar",
-                proxima: 8,
-                disponivel: false
+                proxima: 8
             }
         ]
     },
@@ -134,9 +130,8 @@ export const perguntas = [
             },
             {
                 texto: "Apagar os registros para encerrar o incidente",
-                afirmacao: ["Você tenta apagar os registros, mas a opção está indisponível para preservar as evidências."],
-                tipo: "gameover",
-                disponivel: false
+                afirmacao: ["Você apaga os registros do incidente, eliminando evidências importantes e impedindo a equipe de conter a ameaça."],
+                tipo: "gameover"
             }
         ]
     },
@@ -160,8 +155,7 @@ export const perguntas = [
                 texto: "Mudar para o procedimento de alertas",
                 afirmacao: ["Você tenta transferir a investigação para outro procedimento já em andamento."],
                 tipo: "trocar",
-                proxima: 10,
-                disponivel: false
+                proxima: 10
             }
         ]
     },
@@ -183,9 +177,8 @@ export const perguntas = [
             },
             {
                 texto: "Desativar os alertas para reduzir notificações",
-                afirmacao: ["Você considera desativar alertas importantes, mas essa ação permanece bloqueada."],
-                tipo: "gameover",
-                disponivel: false
+                afirmacao: ["Você desativa os alertas e a atividade suspeita passa despercebida até comprometer outra conta."],
+                tipo: "gameover"
             }
         ]
     },
@@ -209,8 +202,7 @@ export const perguntas = [
                 texto: "Trocar para a análise dos registros de acesso",
                 afirmacao: ["Você tenta trocar para uma análise que já está sendo conduzida no outro procedimento."],
                 tipo: "trocar",
-                proxima: 4,
-                disponivel: false
+                proxima: 4
             }
         ]
     },
@@ -232,9 +224,8 @@ export const perguntas = [
             },
             {
                 texto: "Ignorar o acesso de dados suspeito",
-                afirmacao: ["Você considera ignorar o acesso suspeito, mas essa opção está bloqueada."],
-                tipo: "gameover",
-                disponivel: false
+                afirmacao: ["Você ignora o acesso suspeito, e os dados internos continuam expostos à ameaça."],
+                tipo: "gameover"
             }
         ]
     },
@@ -256,9 +247,8 @@ export const perguntas = [
             },
             {
                 texto: "Desligar a rede sem plano de recuperação",
-                afirmacao: ["Você considera interromper toda a rede sem um plano, mas essa opção está bloqueada."],
-                tipo: "gameover",
-                disponivel: false
+                afirmacao: ["Você desliga a rede sem um plano de recuperação, interrompendo os serviços e deixando a equipe sem acesso."],
+                tipo: "gameover"
             }
         ]
     },
