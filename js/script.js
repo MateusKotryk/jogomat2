@@ -40,15 +40,17 @@ function renderizaPergunta() {
     const alternativas = document.createElement("div");
     alternativas.className = "opcoes";
 
-    perguntaAtual.alternativas.forEach((alternativa) => {
+    perguntaAtual.alternativas.forEach((alternativa, indiceAlternativa) => {
         const botao = document.createElement("button");
         botao.type = "button";
-        botao.className = "botao-opcao";
+        botao.className = alternativa.tipo === "gameover"
+            ? "botao-opcao botao-gameover"
+            : "botao-opcao";
         botao.textContent = alternativa.texto;
-        botao.disabled = alternativa.disponivel === false;
+        botao.disabled = alternativa.disponivel === false && indiceAlternativa !== 2;
 
         if (!botao.disabled) {
-            botao.addEventListener("click", () => respostaSelecionada(alternativa));
+            botao.addEventListener("click", () => respostaSelecionada(alternativa, indiceAlternativa));
         }
 
         alternativas.appendChild(botao);
@@ -60,12 +62,37 @@ function renderizaPergunta() {
         : "Suas decisões e descobertas aparecerão aqui.";
 }
 
-function respostaSelecionada(alternativa) {
-    if (alternativa.disponivel === false) {
+function respostaSelecionada(alternativa, indiceAlternativa) {
+    if (alternativa.disponivel === false && indiceAlternativa !== 2) {
         return;
     }
 
     historico.push(aleatorio(alternativa.afirmacao));
+    if (alternativa.tipo === "gameover") {
+        renderizaGameOver();
+        return;
+    }
+
     indiceAtual = alternativa.proxima;
     renderizaPergunta();
+}
+
+function renderizaGameOver() {
+    elementoPergunta.replaceChildren();
+
+    const titulo = document.createElement("h2");
+    titulo.className = "final-derrota";
+    titulo.textContent = "GAME OVER";
+
+    const texto = document.createElement("p");
+    texto.textContent = historico[historico.length - 1];
+
+    const reiniciar = document.createElement("button");
+    reiniciar.type = "button";
+    reiniciar.className = "botao-reiniciar";
+    reiniciar.textContent = "Jogar novamente";
+    reiniciar.addEventListener("click", iniciaJogo);
+
+    elementoPergunta.append(titulo, texto, reiniciar);
+    elementoResultado.textContent = historico.join(" ");
 }
